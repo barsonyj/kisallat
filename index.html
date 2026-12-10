@@ -55,9 +55,10 @@
         function kovetkezo(){
 
             if(index != adatok.length-1){
-            document.getElementById("allatkep").setAttribute("src",adatok[index+1].kep);
-            document.getElementById("info").innerText = adatok[index+1].leiras;
-            index++;
+            index++; // Szerintem itt növeljük meg!
+            document.getElementById("allatkep").setAttribute("src",adatok[index].kep);
+            document.getElementById("info").innerText = adatok[index].leiras;
+            
             }
             
 
@@ -70,6 +71,7 @@
             document.getElementById("allatkep").setAttribute("src",adatok[index-1].kep);
             document.getElementById("info").innerText = adatok[index-1].leiras;
             index--;
+            console.log("Csibe");
             }
 
         }
