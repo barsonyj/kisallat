@@ -45,35 +45,32 @@
 
     <script>
 
+        // Én inkább így csinálnám...
+        let adatok = [];
+        let index = 0;
+        
         async function betolt() {
             let response = await fetch("https://barsonyj.github.io/json/kisallat/adat.json");
             adatok = await response.json();
             document.getElementById("allatkep").setAttribute("src",adatok[0].kep);
             document.getElementById("info").innerText = adatok[0].leiras;
-            index = 0;
         }
+        
         function kovetkezo(){
-
             if(index != adatok.length-1){
             index++; // Szerintem itt növeljük meg!
             document.getElementById("allatkep").setAttribute("src",adatok[index].kep);
             document.getElementById("info").innerText = adatok[index].leiras;
-            
             }
-            
-
-            
-            
         }
-        function elozo(){
 
+        function elozo(){
             if(index != 0){
             document.getElementById("allatkep").setAttribute("src",adatok[index-1].kep);
             document.getElementById("info").innerText = adatok[index-1].leiras;
             index--;
-            console.log("Csibe");
+            console.log("Csirke-csiga");
             }
-
         }
 
     </script>
