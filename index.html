@@ -45,12 +45,15 @@
 
     <script>
 
+        // Én inkább így csinálnám...
+        let adatok = [];
+        let index = 0;
+        
         async function betolt() {
             let response = await fetch("https://barsonyj.github.io/json/kisallat/adat.json");
             adatok = await response.json();
             document.getElementById("allatkep").setAttribute("src",adatok[0].kep);
             document.getElementById("info").innerText = adatok[0].leiras;
-            index = 0;
         }
         function kovetkezo(){
 
@@ -58,6 +61,7 @@
             document.getElementById("allatkep").setAttribute("src",adatok[index+1].kep);
             document.getElementById("info").innerText = adatok[index+1].leiras;
             index++;
+            console.log(index);
             }
             
 
@@ -70,6 +74,7 @@
             document.getElementById("allatkep").setAttribute("src",adatok[index-1].kep);
             document.getElementById("info").innerText = adatok[index-1].leiras;
             index--;
+            console.log("csiga");
             }
 
         }
