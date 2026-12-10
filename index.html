@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisállat</title>
+
+    <style>
+
+        body{
+            background-color: mediumspringgreen;
+        }
+        #oldal{
+            width: 550px;
+            margin: 0px auto;
+        }
+        #doboz{
+            display: flex;
+        }
+        #allatkep{
+            width: 300px;
+            height: 200px;
+            border: thin black solid;
+            border-radius: 10px;
+            box-shadow: 2px 2px 5px black;
+        }
+        #vezerlo{
+            width: 96px;
+            margin-left: 20px;
+        }
+        #info{
+            width: 500px;
+            background-color: white;
+            border: thin black solid;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .vezerlo:hover{
+            opacity: 90%;
+            cursor: pointer;
+        }
+
+    </style>
+
+    <script>
+
+        async function betolt() {
+            let response = await fetch("https://barsonyj.github.io/json/kisallat/adat.json");
+            adatok = await response.json();
+            document.getElementById("allatkep").setAttribute("src",adatok[0].kep);
+            document.getElementById("info").innerText = adatok[0].leiras;
+            index = 0;
+        }
+        function kovetkezo(){
+
+            if(index != adatok.length-1){
+            document.getElementById("allatkep").setAttribute("src",adatok[index+1].kep);
+            document.getElementById("info").innerText = adatok[index+1].leiras;
+            index++;
+            }
+            
+
+            
+            
+        }
+        function elozo(){
+
+            if(index != 0){
+            document.getElementById("allatkep").setAttribute("src",adatok[index-1].kep);
+            document.getElementById("info").innerText = adatok[index-1].leiras;
+            index--;
+            }
+
+        }
+
+    </script>
+
+
+
+</head>
+<body onload="betolt();">
+
+    <div id="oldal">
+    <div id="doboz"><img src="" id="allatkep"><div id="vezerlo"><img src="kovetkezo.png" class="vezerlo" onclick="kovetkezo();"><img src="elozo.png" class="vezerlo" onclick="elozo();"></div></div>
+    <div id="info"></div>
+</div>
+</body>
+</html>
